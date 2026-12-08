@@ -1,0 +1,1 @@
+{"name":"food-draw","private":true,"type":"module","scripts":{"test":"node --test test/draw.test.js"}}

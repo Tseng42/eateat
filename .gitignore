@@ -1,0 +1,15 @@
+# Blender 存檔時自動留的上一版，git 已經記得歷史
+*.blend1
+*.blend2
+
+# 個人的 Claude Code 權限設定，不分享
+.claude/settings.local.json
+
+# Python 暫存
+__pycache__/
+*.pyc
+
+# 系統產生的檔案
+Thumbs.db
+desktop.ini
+.DS_Store

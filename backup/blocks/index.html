@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#a9cdbd">
+<meta name="description" content="選時段和地區，轉一顆扭蛋決定今天吃哪一家。">
+<title>今天吃什麼</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M10 2h4v16h-4zM18 2h4v16h-4z' fill='%237a2e22'/><path d='M5 13h22l-2 17H7z' fill='%2394a3a8'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <form class="slip" id="form">
+    <header>
+      <h1>今天吃什麼</h1>
+      <p class="demo">原型，店家與評價皆為虛構</p>
+    </header>
+
+    <fieldset class="row">
+      <legend>時段</legend>
+      <div class="ticks" id="meals"></div>
+    </fieldset>
+
+    <fieldset class="row">
+      <legend>地區</legend>
+      <div class="area">
+        <select id="county" aria-label="縣市"></select>
+        <select id="district" aria-label="鄉鎮市區"></select>
+        <button type="button" id="locate">用目前位置</button>
+        <p id="areaNote" role="status"></p>
+      </div>
+    </fieldset>
+
+    <fieldset class="row">
+      <legend>不吃</legend>
+      <div class="ticks wrap" id="avoid"></div>
+    </fieldset>
+
+    <fieldset class="row">
+      <legend>心情</legend>
+      <div class="ticks wrap" id="moods"></div>
+    </fieldset>
+
+    <details id="more">
+      <summary><span id="moreText">更多條件</span></summary>
+      <fieldset class="row"><legend>距離</legend><div class="ticks" id="radii"></div></fieldset>
+      <fieldset class="row"><legend>評價</legend><div class="ticks" id="ratings"></div></fieldset>
+      <fieldset class="row"><legend>預算</legend><div class="ticks" id="prices"></div></fieldset>
+      <label class="tick"><input type="checkbox" id="openOnly"><i></i>只抽有營業的</label>
+    </details>
+  </form>
+
+  <section class="table" aria-label="扭蛋機">
+    <div class="ask" id="ask" hidden>
+      <p id="askText"></p>
+      <div class="reasons">
+        <button data-answer="like">還想吃</button><button data-answer="ok">普通</button>
+        <button data-answer="block">不要再出現</button><button data-answer="skip">跳過</button>
+      </div>
+      <p class="fine">還想吃：以後機率 1.5 倍。</p>
+    </div>
+    <p class="count" id="count" role="status"></p>
+    <p class="fine" id="odds"></p>
+    <div id="empty" hidden></div>
+    <div class="machine">
+      <svg viewBox="56 10 228 302" aria-hidden="true">
+        <ellipse cx="170" cy="304" rx="108" ry="8" fill="#24312c40"/>
+        <rect x="76" y="20" width="188" height="150" rx="60" fill="#ffffff80"/>
+        <g id="balls"></g>
+        <rect x="76" y="20" width="188" height="150" rx="60" fill="none" stroke="#fff" stroke-width="6"/>
+        <rect x="66" y="156" width="208" height="146" rx="26" fill="#c8202f"/>
+        <g id="knobArt"><circle cx="118" cy="226" r="32" fill="#fff2d8"/><rect x="92" y="217" width="52" height="18" rx="9" fill="#a8691f"/></g>
+        <rect x="168" y="178" width="88" height="108" rx="18" fill="#5c1a12"/>
+        <g id="capsule" opacity="0"><path d="M184 252A28 28 0 0 1 240 252Z" fill="#fff6e4"/><path class="half" d="M184 252A28 28 0 0 0 240 252Z"/></g>
+      </svg>
+      <button type="button" id="knob" aria-label="轉把手"></button>
+    </div>
+    <button class="draw" id="draw">轉一顆</button>
+    <p class="round" id="round" hidden><span id="roundText"></span> <button class="link" id="clearRound">清除</button></p>
+    <div class="aside">
+      <button class="link" id="undoMain" hidden></button>
+      <button class="link" id="openList">看有哪些店</button>
+      <button class="link" id="openMine">我的店</button>
+      <button class="link" id="openHistory" hidden></button>
+    </div>
+    <label class="tick"><input type="checkbox" id="feel"><i></i>聲音和震動</label>
+    <button class="link" id="lastPick" hidden></button>
+  </section>
+</main>
+
+<div class="egg" id="egg" hidden aria-hidden="true"></div>
+
+<dialog id="result" aria-labelledby="rName">
+  <div class="shell" aria-hidden="true"></div>
+  <div class="ticket">
+    <p class="r-kind" id="rKind"></p>
+    <h2 id="rName" tabindex="-1"></h2>
+    <p class="r-rate"><b id="rRating"></b> <span id="rReviews"></span></p>
+    <dl>
+      <div><dt>距離</dt><dd id="rDistance"></dd></div>
+      <div><dt>價位</dt><dd id="rPrice"></dd></div>
+      <div><dt>營業</dt><dd id="rHours"></dd></div>
+    </dl>
+    <button class="link" id="wish"></button>
+    <div id="vDraw">
+      <button class="go" id="eat">就吃這家</button>
+      <div class="pair">
+        <button id="again">再轉一顆</button>
+        <button id="reject">不要這家</button>
+      </div>
+      <button class="link" id="undo"></button>
+      <button class="link" id="closeResult">改條件</button>
+    </div>
+    <div id="vReason" hidden>
+      <p id="reasonTitle">為什麼不要？選了會直接轉下一顆。</p>
+      <div class="reasons" id="reasons"></div>
+      <button class="link" id="backReason">返回</button>
+    </div>
+    <div id="vGo" hidden>
+      <p class="close-in" id="closeIn"></p>
+      <p class="warn" id="goWarn"></p>
+      <a class="go" id="rMap" target="_blank" rel="noopener">在 Google 地圖找同類店</a>
+      <p class="fine" id="mapNote"></p>
+      <button class="link" id="share">傳給朋友</button>
+      <div class="pair">
+        <button id="change">換一家</button>
+        <button id="done">完成</button>
+      </div>
+    </div>
+    <p class="fine" id="rNote" role="status"></p>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="list" aria-labelledby="listTitle">
+  <div class="sheet-head"><h2 id="listTitle">扭蛋機裡的店</h2><button class="link" id="closeList">關閉</button></div>
+  <p class="fine" id="listNote">評論數少的店，排序時會往中間拉。7 天內吃過的類型機率減半，你說還想吃的店 1.5 倍，其餘機率都一樣。</p>
+  <ul id="items"></ul>
+</dialog>
+<dialog class="sheet" id="mine" aria-labelledby="mineTitle">
+  <div class="sheet-head"><h2 id="mineTitle">我的店</h2><button class="link" id="closeMine">關閉</button></div>
+  <p class="fine">只存在這台裝置。</p>
+  <form id="addForm">
+    <label for="addName">自己加一家店或一道菜</label>
+    <input id="addName" maxlength="30" autocomplete="off" required>
+    <div class="ticks wrap" id="addMeals" role="group" aria-label="哪些時段會抽到"></div>
+    <button class="go">加進扭蛋機</button>
+    <p class="fine" id="addNote" role="status"></p>
+  </form>
+  <div id="mineLists"></div>
+</dialog>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

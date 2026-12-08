@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>抽法小樣</title>
+<link rel="icon" href="data:,">
+<style>
+:root { --ink:#3a2a22; --bg:#f7dcae; --main:#b3261e; }
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 "Noto Sans TC","Microsoft JhengHei",sans-serif; }
+main { max-width:420px; margin:auto; padding:16px; text-align:center; }
+h1 { font-size:18px; margin:0; } .fine { margin:0 0 12px; font-size:13px; }
+.tabs { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+button { min-height:48px; border:2px solid var(--ink); border-radius:16px; background:#fff6e4; color:inherit; font:inherit; font-weight:700; cursor:pointer; touch-action:manipulation; }
+button:disabled { cursor:default; color:#75655a; border-color:#a08f80; }
+button[aria-pressed=true] { background:var(--ink); color:#fff; }
+:focus-visible { outline:3px solid #1746a2; outline-offset:2px; }
+svg.scene { display:block; width:100%; max-height:52dvh; margin:8px auto 0; overflow:hidden; }
+svg.scene * { transform-box:fill-box; transform-origin:center; }
+#result { min-height:60px; margin:0; } #result b { display:block; font-size:24px; line-height:1.3; }
+.acts { display:grid; grid-template-columns:2fr 1fr; gap:8px; }
+#go { background:var(--main); border-color:var(--main); color:#fff; font-size:20px; min-height:58px; }
+#go:disabled { background:#8d7a70; border-color:#8d7a70; }
+label { display:inline-flex; gap:8px; align-items:center; min-height:44px; } input { width:20px; height:20px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>三種抽法的動作小樣</h1>
+  <p class="fine">只看手感，造型是簡單色塊，店家是虛構的</p>
+  <div class="tabs">
+    <button data-tab="steamer" aria-pressed="true">掀蒸籠</button>
+    <button data-tab="gacha" aria-pressed="false">扭蛋機</button>
+    <button data-tab="map" aria-pressed="false">走地圖</button>
+  </div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <g id="f0"><path d="M-34 22Q-40-8-8-20Q0-32 8-20Q40-8 34 22Q0 36-34 22Z" fill="#fff5e6"/><path d="M0-22Q-8-4-20 4M0-22Q0-4 0 6M0-22Q8-4 20 4" fill="none" stroke="#d8bd9c" stroke-width="4" stroke-linecap="round"/></g>
+    <g id="f1"><path d="M-36 24Q-34-6-8-28Q0-34 8-28Q34-6 36 24Q0 36-36 24Z" fill="#fffdf6"/><rect x="-15" y="4" width="30" height="27" rx="5" fill="#2d3a35"/></g>
+    <g id="f2"><ellipse cy="-4" rx="36" ry="15" fill="#f3b24e"/><path d="M-38-4H38Q36 34 0 34T-38-4Z" fill="#d8432f"/><path d="M-24-6Q-12-16 0-6T24-6" fill="none" stroke="#fff0bf" stroke-width="6" stroke-linecap="round"/></g>
+    <g id="f3"><rect x="-38" y="-14" width="76" height="34" rx="17" fill="#f6cb55"/><path d="M-22-14V20M0-14V20M22-14V20" stroke="#d99a2b" stroke-width="5"/></g>
+    <g id="f4"><ellipse cy="-6" rx="36" ry="18" fill="#fffaf0"/><ellipse cy="-12" rx="23" ry="11" fill="#7c4023"/><path d="M-38-4H38Q34 32 0 32T-38-4Z" fill="#2f7d6b"/></g>
+    <g id="face"><circle cx="-9" cy="10" r="3" fill="#3a2a22"/><circle cx="9" cy="10" r="3" fill="#3a2a22"/><path d="M-4 15Q0 19 4 15" fill="none" stroke="#3a2a22" stroke-width="2.5" stroke-linecap="round"/></g>
+  </defs></svg>
+
+  <svg class="scene" id="steamer" viewBox="0 0 340 320" aria-hidden="true">
+    <ellipse cx="170" cy="292" rx="136" ry="18" fill="#0002"/>
+    <ellipse cx="170" cy="206" rx="126" ry="34" fill="#8a5a26"/>
+    <g class="steam" fill="#fff"><circle cx="110" cy="190" r="22" opacity="0"/><circle cx="170" cy="184" r="30" opacity="0"/><circle cx="228" cy="190" r="22" opacity="0"/></g>
+    <g class="slot" opacity="0"><g transform="translate(170 178) scale(1.5)"><use class="food"/><use href="#face"/></g></g>
+    <path d="M44 206A126 34 0 0 0 296 206V266A126 34 0 0 1 44 266Z" fill="#d79a4b"/>
+    <path d="M44 226A126 34 0 0 0 296 226M44 250A126 34 0 0 0 296 250" fill="none" stroke="#a86d2a" stroke-width="5"/>
+    <g class="lid"><path d="M38 202Q44 122 170 118Q296 122 302 202A132 34 0 0 1 38 202Z" fill="#e6b164"/><path d="M62 176Q170 206 278 176M90 146Q170 168 250 146" fill="none" stroke="#b97d35" stroke-width="5"/><rect x="146" y="98" width="48" height="26" rx="13" fill="#b97d35"/></g>
+  </svg>
+
+  <svg class="scene" id="gacha" viewBox="0 0 340 320" hidden aria-hidden="true">
+    <ellipse cx="170" cy="306" rx="110" ry="12" fill="#0002"/>
+    <rect x="76" y="20" width="188" height="140" rx="60" fill="#fff8"/>
+    <g class="balls"></g>
+    <rect x="76" y="20" width="188" height="140" rx="60" fill="none" stroke="#fff" stroke-width="6"/>
+    <rect x="66" y="146" width="208" height="156" rx="26" fill="#d8432f"/>
+    <g class="knob"><circle cx="122" cy="206" r="30" fill="#fff2d8"/><rect x="98" y="198" width="48" height="16" rx="8" fill="#c08a3e"/></g>
+    <rect x="172" y="180" width="80" height="104" rx="18" fill="#5c1a12"/>
+    <g class="capsule" opacity="0"><g class="top"><path d="M184 250A28 28 0 0 1 240 250Z" fill="#fff6e4"/></g><g class="bottom"><path d="M184 250A28 28 0 0 0 240 250Z" fill="#f2b632"/></g></g>
+    <g class="slot" opacity="0"><circle cx="170" cy="170" r="98" fill="#fff2d8"/><g transform="translate(170 168) scale(1.7)"><use class="food"/><use href="#face"/></g></g>
+  </svg>
+
+  <svg class="scene" id="map" viewBox="-30 -20 400 360" hidden aria-hidden="true">
+    <path class="road" d="M70 250C-10 190 20 60 110 70S170 180 230 110S340 130 290 210S150 320 70 250Z" fill="none" stroke="#fff6e4" stroke-width="24" stroke-linejoin="round"/>
+    <path d="M70 250C-10 190 20 60 110 70S170 180 230 110S340 130 290 210S150 320 70 250Z" fill="none" stroke="#c9995a" stroke-width="3" stroke-dasharray="9 9"/>
+    <g class="stops"></g>
+    <g class="token"><g transform="translate(0 -38)"><path d="M0 22C-26-4-18-26 0-26S26-4 0 22Z" fill="#b3261e"/><circle cx="-6" cy="-9" r="3" fill="#fff"/><circle cx="6" cy="-9" r="3" fill="#fff"/></g></g>
+  </svg>
+
+  <p id="result" role="status"><b>今天吃什麼</b>按下面抽一家</p>
+  <div class="acts"><button id="go">抽</button><button id="no" disabled>不要這家</button></div>
+  <label><input type="checkbox" id="full">每次都播完整動畫</label>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const STORES = [['三隻貓', '小籠包'], ['綠桌子', '飯糰'], ['木頭人', '拉麵'], ['慢半拍', '蛋餅'], ['大湯匙', '滷肉飯']];
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const sleep = ms => new Promise(r => setTimeout(r, still.matches ? 0 : ms));
+const anim = (el, frames, duration, opts = {}) =>
+  el.animate(frames, { duration: still.matches ? 0 : duration, fill: 'forwards', easing: 'ease-out', ...opts }).finished;
+const NS = 'http://www.w3.org/2000/svg';
+const mk = (tag, attrs, parent) => {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  return parent.appendChild(e);
+};
+const POP = [{ opacity: 0, transform: 'scale(.3)' }, { opacity: 1, transform: 'scale(1.12)', offset: .65 }, { opacity: 1, transform: 'scale(1)' }];
+let removed = new Set(), last = null, busy = false, tab = 'steamer';
+const played = {}, open = {};
+
+// 每種抽法：play(店的編號, 是否短版)、close() 收回上一次的結果
+const scene = {
+  steamer: (() => {
+    const s = $('steamer'), q = c => s.querySelector(c);
+    return {
+      async close(short) {
+        await Promise.all([
+          anim(q('.slot'), [{ opacity: 1 }, { opacity: 0 }], 120),
+          anim(q('.lid'), [{ transform: 'translate(70px,-120px) rotate(24deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], short ? 180 : 320),
+        ]);
+      },
+      async play(i, short) {
+        q('.food').setAttribute('href', `#f${i}`);
+        const puff = (c, k) => anim(c, [{ opacity: 0, transform: 'translateY(0) scale(.5)' }, { opacity: .85, offset: .35 }, { opacity: 0, transform: 'translateY(-150px) scale(1.7)' }], short ? 600 : 1000, { delay: k * 70 });
+        if (!short) await anim(q('.lid'), [0, -3, 3, -4, 4, 0].map(d => ({ transform: `rotate(${d}deg) translateY(${d ? -4 : 0}px)` })), 600);
+        [...s.querySelectorAll('.steam circle')].forEach(puff);
+        await Promise.all([
+          anim(q('.lid'), [{ transform: 'none', opacity: 1 }, { transform: 'translate(40px,-80px) rotate(14deg)', opacity: 1, offset: .6 }, { transform: 'translate(70px,-120px) rotate(24deg)', opacity: 0 }], short ? 300 : 520),
+          anim(q('.slot'), POP, short ? 320 : 480, { delay: still.matches ? 0 : short ? 80 : 260 }),
+        ]);
+      },
+    };
+  })(),
+  gacha: (() => {
+    const s = $('gacha'), q = c => s.querySelector(c);
+    const colors = ['#f2b632', '#d8432f', '#2f7d6b', '#e98aa0', '#4d7fc4'];
+    const balls = [[108, 132], [148, 136], [190, 136], [230, 130], [126, 100], [170, 102], [212, 100]].map(([cx, cy], i) =>
+      mk('circle', { cx, cy, r: 20, fill: colors[i % 5] }, q('.balls')));
+    return {
+      async close() { await anim(q('.slot'), [{ opacity: 1 }, { opacity: 0 }], 120); },
+      async play(i, short) {
+        q('.food').setAttribute('href', `#f${i}`);
+        const t = short ? 220 : 620;
+        balls.forEach((b, k) => anim(b, [0, -16, 5, -10, 0].map((y, n) => ({ transform: `translate(${n % 2 ? (k % 2 ? 8 : -8) : 0}px,${y}px)` })), t));
+        await anim(q('.knob'), [{ transform: 'rotate(0)' }, { transform: 'rotate(360deg)' }], t, { easing: 'ease-in-out' });
+        await anim(q('.capsule'), [{ opacity: 1, transform: 'translateY(-56px)' }, { opacity: 1, transform: 'translateY(0)', offset: .6 }, { opacity: 1, transform: 'translateY(-12px)', offset: .8 }, { opacity: 1, transform: 'none' }], short ? 180 : 420);
+        if (!short) await anim(q('.capsule'), [0, -10, 10, 0].map(d => ({ opacity: 1, transform: `rotate(${d}deg)` })), 260);
+        await anim(q('.slot'), POP, short ? 200 : 380);
+        q('.capsule').getAnimations().forEach(a => a.cancel());
+      },
+    };
+  })(),
+  map: (() => {
+    const s = $('map'), road = s.querySelector('.road'), token = s.querySelector('.token');
+    const len = () => road.getTotalLength();
+    let at = 0, stops;
+    const point = f => road.getPointAtLength((((f % 1) + 1) % 1) * len());
+    const place = f => { const p = point(f); return `translate(${p.x}px,${p.y}px)`; };
+    return {
+      setup() {
+        if (stops) return;
+        stops = STORES.map((_, i) => {
+          const p = point((i + .5) / 5), g = mk('g', { transform: `translate(${p.x} ${p.y})` }, s.querySelector('.stops'));
+          const inner = mk('g', {}, g);
+          mk('circle', { r: 33, fill: '#fff6e4', stroke: '#c9995a', 'stroke-width': 3 }, inner);
+          mk('use', { href: `#f${i}`, transform: 'scale(.62)' }, inner);
+          return inner;
+        });
+        token.style.transformBox = 'view-box'; token.style.transformOrigin = '0 0';
+        token.style.transform = place(at);
+      },
+      mark() { stops?.forEach((g, i) => { g.style.opacity = removed.has(i) ? .25 : 1; }); },
+      async close() { stops.forEach(g => g.getAnimations().forEach(a => a.cancel())); },
+      async play(i, short) {
+        let to = (i + .5) / 5;
+        while (to <= at + .01) to += 1;
+        if (!short) to += 1; // 完整版先繞一圈
+        const from = at, n = 60;
+        await anim(token, Array.from({ length: n + 1 }, (_, k) => ({ transform: place(from + (to - from) * k / n) })),
+          short ? 420 : 1900, { easing: 'cubic-bezier(.3,.1,.2,1)' });
+        at = to % 1;
+        token.style.transform = place(at);
+        token.getAnimations().forEach(a => a.cancel());
+        await anim(stops[i], [{ transform: 'scale(1)' }, { transform: 'scale(1.45)' }, { transform: 'scale(1.25)' }], short ? 180 : 320);
+      },
+    };
+  })(),
+};
+
+function setBusy(b) {
+  busy = b;
+  $('go').disabled = b;
+  $('no').disabled = b || last === null;
+  document.querySelectorAll('[data-tab]').forEach(x => { x.disabled = b; });
+}
+function say(title, text) {
+  $('result').replaceChildren(Object.assign(document.createElement('b'), { textContent: title }), text);
+}
+async function drawOne() {
+  if (busy) return;
+  setBusy(true);
+  try {
+    let note = '';
+    let pool = STORES.map((_, i) => i).filter(i => !removed.has(i));
+    if (!pool.length) { removed.clear(); pool = STORES.map((_, i) => i); note = '（五家都不要過了，重新開始）'; }
+    const fresh = pool.filter(i => i !== last);
+    const choices = fresh.length ? fresh : pool;
+    const i = choices[Math.floor(Math.random() * choices.length)];
+    const short = !!played[tab] && !$('full').checked;
+    scene.map.mark();
+    if (open[tab]) await scene[tab].close(short);
+    say('…', '');
+    await scene[tab].play(i, short);
+    open[tab] = played[tab] = true;
+    last = i;
+    say(STORES[i][0], STORES[i][1] + note);
+    $('go').textContent = '再抽';
+  } finally { setBusy(false); }
+}
+$('go').onclick = drawOne;
+$('no').onclick = () => { removed.add(last); drawOne(); };
+for (const b of document.querySelectorAll('[data-tab]')) b.onclick = async () => {
+  if (busy || b.dataset.tab === tab) return;
+  setBusy(true);
+  if (open[tab]) { await scene[tab].close(true); open[tab] = false; }
+  $(tab).toggleAttribute('hidden', true);
+  tab = b.dataset.tab;
+  $(tab).toggleAttribute('hidden', false);
+  document.querySelectorAll('[data-tab]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  removed.clear(); last = null;
+  scene[tab].setup?.(); scene.map.mark();
+  $('go').textContent = '抽';
+  say('今天吃什麼', '按下面抽一家');
+  setBusy(false);
+};
+</script>
+</body>
+</html>

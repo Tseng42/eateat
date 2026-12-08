@@ -1,0 +1,9 @@
+# 文字檔在 repo 裡統一用 LF 換行
+* text=auto eol=lf
+
+# 二進位檔：不比對文字、不改換行
+*.blend binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.glb binary
